@@ -1,0 +1,60 @@
+{
+  "name": "mcp-toolkit",
+  "version": "0.1.0",
+  "description": "A suite of Model Context Protocol (MCP) servers built on a shared, typed mini-framework: a read-only SQLite explorer, a web-research server with an injectable fetcher, and an in-memory reminder scheduler with an injectable clock.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abed Kamau",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "llm",
+    "tools",
+    "sqlite",
+    "scheduler",
+    "typescript",
+    "zod"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "bin": {
+    "mcp-sqlite-explorer": "./dist/servers/sqlite-explorer/bin.js",
+    "mcp-web-research": "./dist/servers/web-research/bin.js",
+    "mcp-scheduler": "./dist/servers/scheduler/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^11.8.0",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
